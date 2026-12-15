@@ -22,7 +22,7 @@ Teams lose track of when their certificates, domains and API keys expire, and th
 
 ## Project Presentation
 
-[View Presentation Slides](https://docs.google.com/presentation/d/1Fd6Gk6SGbWwk8s5MBJfHhTsGxqV6o0OL4/edit?usp=sharing)
+[View Presentation Slides](https://docs.google.com/presentation/d/1EtRppe8j_aM4qtjBhFEPshy0fJoluo4Qk1irOFb2kuU/edit?usp=sharing)
 
 ## Live site
 
