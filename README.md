@@ -24,9 +24,21 @@ Teams lose track of when their certificates, domains and API keys expire, and th
 
 [https://expirywatch-zzyy.onrender.com/](https://expirywatch-zzyy.onrender.com/)
 
-## Screenshot
+## Screenshots
 
 ![ExpiryWatch dashboard](docs/dashboard.png)
+
+The Assets page, with filters on top and a Mark as renewed button on every row:
+
+![Assets page](docs/assets.png)
+
+The Mark as renewed side panel, with today's date, a new expiry one year later and the user's name filled in:
+
+![Mark as renewed panel](docs/mark-as-renewed.png)
+
+On a phone, each table row becomes a card:
+
+<img src="docs/mobile.png" alt="Assets page on a phone" width="320" />
 
 ## How to use the app
 
@@ -93,6 +105,8 @@ Red, amber and green are kept for status only: Expired (`#b42318`), Expiring soo
 
 Lighthouse (Accessibility) scored 100 on the login, register, dashboard, assets and renewals pages. Lighthouse runs the axe-core engine, so no separate axe run was needed. Best Practices scored 96 on the login and register pages because the app checks for a logged in user on load, and the server correctly answers 401 when nobody is logged in. This is expected behavior, so it was left as it is.
 
+![Lighthouse Accessibility score of 100 on the dashboard](docs/lighthouse.png)
+
 The whole app was also tested with the keyboard alone: logging in, moving through the dashboard, filtering assets, adding, editing, marking as renewed and deleting an asset, logging a renewal, opening and closing every panel with Escape, and logging out.
 
 ## Usability study
@@ -140,7 +154,7 @@ expirywatch/
 │   ├── eslint.config.js  ESLint config for the frontend (JSX)
 │   ├── index.html     Page title, meta description and Google Fonts links
 │   └── vite.config.js
-├── docs/              Screenshot, thumbnail and design document
+├── docs/              Screenshots, Lighthouse result, thumbnail and design document
 ├── eslint.config.js   ESLint config for the backend
 ├── .prettierrc.json   Prettier config shared by both folders
 └── LICENSE
