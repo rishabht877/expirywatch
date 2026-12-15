@@ -113,6 +113,8 @@ The whole app was also tested with the keyboard alone: logging in, moving throug
 
 Each team member ran a usability study with three participants. The main finding was that participants were unsure how to record a renewal after creating an asset, which led to the Mark as renewed button described above.
 
+- [Usability study report: Rishabh Tiwari](https://drive.google.com/file/d/17KHo7dEqS76-6joECGKVNRUnYcUMGY_C/view?usp=sharing)
+
 ## Demo account
 
 | Email                  | Password         |
