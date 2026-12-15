@@ -133,12 +133,8 @@ function RenewalForm({ renewal, onSave, onCancel }) {
 
   return (
     <form className="renewal-form" onSubmit={handleSubmit} noValidate>
-      <h2 id="renewal-form-title">
-        {editing ? `Edit renewal of “${renewal.assetName}”` : "Log a renewal"}
-      </h2>
-
       {serverErrors.length > 0 && (
-        <div className="alert alert-error" role="alert">
+        <div className="alert alert-error renewal-form-alert" role="alert">
           <ul>
             {serverErrors.map((message) => (
               <li key={message}>{message}</li>
@@ -148,15 +144,24 @@ function RenewalForm({ renewal, onSave, onCancel }) {
       )}
 
       <div className="field">
-        <label htmlFor="renewal-assetName">Asset name</label>
-        <input type="text" required {...fieldProps("assetName")} />
+        <label htmlFor="renewal-assetName">
+          Asset name <span className="field-required">(required)</span>
+        </label>
+        <input
+          type="text"
+          required
+          aria-required="true"
+          {...fieldProps("assetName")}
+        />
         {errorFor("assetName")}
       </div>
 
-      <div className="renewal-form-row">
+      <div className="form-row">
         <div className="field">
-          <label htmlFor="renewal-type">Type</label>
-          <select required {...fieldProps("type")}>
+          <label htmlFor="renewal-type">
+            Type <span className="field-required">(required)</span>
+          </label>
+          <select required aria-required="true" {...fieldProps("type")}>
             <option value="">Choose…</option>
             {ASSET_TYPES.map((option) => (
               <option key={option.value} value={option.value}>
@@ -168,22 +173,43 @@ function RenewalForm({ renewal, onSave, onCancel }) {
         </div>
 
         <div className="field">
-          <label htmlFor="renewal-renewedBy">Renewed by</label>
-          <input type="text" required {...fieldProps("renewedBy")} />
+          <label htmlFor="renewal-renewedBy">
+            Renewed by <span className="field-required">(required)</span>
+          </label>
+          <input
+            type="text"
+            required
+            aria-required="true"
+            {...fieldProps("renewedBy")}
+          />
           {errorFor("renewedBy")}
         </div>
       </div>
 
-      <div className="renewal-form-row">
+      <div className="form-row">
         <div className="field">
-          <label htmlFor="renewal-renewedAt">Renewed on</label>
-          <input type="date" required {...fieldProps("renewedAt")} />
+          <label htmlFor="renewal-renewedAt">
+            Renewed on <span className="field-required">(required)</span>
+          </label>
+          <input
+            type="date"
+            required
+            aria-required="true"
+            {...fieldProps("renewedAt")}
+          />
           {errorFor("renewedAt")}
         </div>
 
         <div className="field">
-          <label htmlFor="renewal-newExpiryDate">New expiry date</label>
-          <input type="date" required {...fieldProps("newExpiryDate")} />
+          <label htmlFor="renewal-newExpiryDate">
+            New expiry date <span className="field-required">(required)</span>
+          </label>
+          <input
+            type="date"
+            required
+            aria-required="true"
+            {...fieldProps("newExpiryDate")}
+          />
           {errorFor("newExpiryDate")}
         </div>
       </div>
@@ -194,13 +220,13 @@ function RenewalForm({ renewal, onSave, onCancel }) {
         {errorFor("notes")}
       </div>
 
-      <div className="renewal-form-actions">
-        <button type="submit" disabled={submitting}>
+      <div className="form-actions">
+        <button type="submit" className="btn-approve" disabled={submitting}>
           {submitting ? "Saving…" : editing ? "Save changes" : "Log renewal"}
         </button>
         <button
           type="button"
-          className="secondary"
+          className="btn-cancel"
           onClick={onCancel}
           disabled={submitting}
         >

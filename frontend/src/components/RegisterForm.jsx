@@ -2,6 +2,7 @@ import "./RegisterForm.css";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
+import PasswordField from "./PasswordField.jsx";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -25,22 +26,9 @@ function validate({ name, email, password, confirmPassword }) {
   return errors;
 }
 
-const FIELDS = [
+const TEXT_FIELDS = [
   { name: "name", label: "Name", type: "text", autoComplete: "name" },
   { name: "email", label: "Email", type: "email", autoComplete: "email" },
-  {
-    name: "password",
-    label: "Password",
-    type: "password",
-    autoComplete: "new-password",
-    hint: "8 to 72 characters.",
-  },
-  {
-    name: "confirmPassword",
-    label: "Confirm password",
-    type: "password",
-    autoComplete: "new-password",
-  },
 ];
 
 function RegisterForm({ onSuccess }) {
@@ -86,7 +74,7 @@ function RegisterForm({ onSuccess }) {
   return (
     <form className="register-form" onSubmit={handleSubmit} noValidate>
       {serverErrors.length > 0 && (
-        <div className="alert alert-error" role="alert">
+        <div className="alert alert-error register-form-alert" role="alert">
           <ul>
             {serverErrors.map((message) => (
               <li key={message}>{message}</li>
@@ -94,18 +82,14 @@ function RegisterForm({ onSuccess }) {
           </ul>
         </div>
       )}
-      {FIELDS.map((field) => {
+      {TEXT_FIELDS.map((field) => {
         const id = `register-${field.name}`;
         const error = fieldErrors[field.name];
-        const describedBy = [
-          field.hint ? `${id}-hint` : null,
-          error ? `${id}-error` : null,
-        ]
-          .filter(Boolean)
-          .join(" ");
         return (
           <div className="field" key={field.name}>
-            <label htmlFor={id}>{field.label}</label>
+            <label htmlFor={id}>
+              {field.label} <span className="field-required">(required)</span>
+            </label>
             <input
               id={id}
               name={field.name}
@@ -113,15 +97,11 @@ function RegisterForm({ onSuccess }) {
               autoComplete={field.autoComplete}
               value={values[field.name]}
               onChange={handleChange}
-              aria-invalid={Boolean(error)}
-              aria-describedby={describedBy || undefined}
               required
+              aria-required="true"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? `${id}-error` : undefined}
             />
-            {field.hint && (
-              <p id={`${id}-hint`} className="field-hint">
-                {field.hint}
-              </p>
-            )}
             {error && (
               <p id={`${id}-error`} className="field-error">
                 {error}
@@ -130,7 +110,30 @@ function RegisterForm({ onSuccess }) {
           </div>
         );
       })}
-      <button type="submit" className="register-submit" disabled={submitting}>
+      <PasswordField
+        id="register-password"
+        name="password"
+        label="Password"
+        autoComplete="new-password"
+        value={values.password}
+        onChange={handleChange}
+        hint="8 to 72 characters."
+        error={fieldErrors.password}
+      />
+      <PasswordField
+        id="register-confirmPassword"
+        name="confirmPassword"
+        label="Confirm password"
+        autoComplete="new-password"
+        value={values.confirmPassword}
+        onChange={handleChange}
+        error={fieldErrors.confirmPassword}
+      />
+      <button
+        type="submit"
+        className="btn-approve register-form-submit"
+        disabled={submitting}
+      >
         {submitting ? "Creating account…" : "Create account"}
       </button>
     </form>

@@ -85,7 +85,7 @@ function RenewalFilters({ filters, onChange, onReset }) {
       </div>
 
       <div className="renewal-filters-reset">
-        <button type="button" className="secondary" onClick={onReset}>
+        <button type="button" className="btn-cancel" onClick={onReset}>
           Reset filters
         </button>
       </div>

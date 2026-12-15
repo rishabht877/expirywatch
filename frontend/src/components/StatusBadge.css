@@ -1,12 +1,15 @@
+/* Red, amber and green are used only here and in the dashboard cards, and
+   always next to a word and a symbol. */
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.15rem 0.6rem 0.15rem 0.2rem;
-  border-radius: 999px;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border-radius: var(--radius-pill);
   border: 1px solid currentColor;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 600;
+  line-height: var(--leading-tight);
   white-space: nowrap;
 }
 
@@ -16,35 +19,34 @@
   width: 1.25rem;
   height: 1.25rem;
   border-radius: 50%;
-  color: #ffffff;
-  font-size: 0.75rem;
+  color: var(--color-surface);
+  font-size: var(--text-xs);
   line-height: 1;
 }
 
 .status-expired {
-  color: var(--color-danger);
-  background: var(--color-danger-soft);
+  color: var(--color-expired);
+  background: var(--color-expired-soft);
+}
+
+.status-expired .status-symbol {
+  background: var(--color-expired);
 }
 
 .status-expiring {
-  color: var(--color-warning);
-  background: var(--color-warning-soft);
-}
-
-.status-ok {
-  color: var(--color-success);
-  background: var(--color-success-soft);
-}
-
-/* The white symbol sits on a solid circle in the status color. */
-.status-expired .status-symbol {
-  background: var(--color-danger);
+  color: var(--color-expiring);
+  background: var(--color-expiring-soft);
 }
 
 .status-expiring .status-symbol {
-  background: var(--color-warning);
+  background: var(--color-expiring);
+}
+
+.status-ok {
+  color: var(--color-ok);
+  background: var(--color-ok-soft);
 }
 
 .status-ok .status-symbol {
-  background: var(--color-success);
+  background: var(--color-ok);
 }

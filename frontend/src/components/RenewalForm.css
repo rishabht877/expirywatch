@@ -1,23 +1,3 @@
-.renewal-form h2 {
+.renewal-form-alert {
   margin-bottom: var(--space-4);
-  padding-right: 3rem;
-  overflow-wrap: anywhere;
-}
-
-.renewal-form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 var(--space-3);
-}
-
-.renewal-form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-@media (max-width: 420px) {
-  .renewal-form-row {
-    grid-template-columns: 1fr;
-  }
 }

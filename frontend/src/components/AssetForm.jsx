@@ -122,14 +122,18 @@ function AssetForm({ asset, onSave, onCancel }) {
     );
   }
 
+  function requiredLabel(name, text) {
+    return (
+      <label htmlFor={`asset-${name}`}>
+        {text} <span className="field-required">(required)</span>
+      </label>
+    );
+  }
+
   return (
     <form className="asset-form" onSubmit={handleSubmit} noValidate>
-      <h2 id="asset-form-title">
-        {editing ? `Edit “${asset.name}”` : "Add an asset"}
-      </h2>
-
       {serverErrors.length > 0 && (
-        <div className="alert alert-error" role="alert">
+        <div className="alert alert-error asset-form-alert" role="alert">
           <ul>
             {serverErrors.map((message) => (
               <li key={message}>{message}</li>
@@ -139,15 +143,20 @@ function AssetForm({ asset, onSave, onCancel }) {
       )}
 
       <div className="field">
-        <label htmlFor="asset-name">Name</label>
-        <input type="text" required {...fieldProps("name")} />
+        {requiredLabel("name", "Name")}
+        <input
+          type="text"
+          required
+          aria-required="true"
+          {...fieldProps("name")}
+        />
         {errorFor("name")}
       </div>
 
-      <div className="asset-form-row">
+      <div className="form-row">
         <div className="field">
-          <label htmlFor="asset-type">Type</label>
-          <select required {...fieldProps("type")}>
+          {requiredLabel("type", "Type")}
+          <select required aria-required="true" {...fieldProps("type")}>
             <option value="">Choose…</option>
             {ASSET_TYPES.map((option) => (
               <option key={option.value} value={option.value}>
@@ -159,8 +168,8 @@ function AssetForm({ asset, onSave, onCancel }) {
         </div>
 
         <div className="field">
-          <label htmlFor="asset-environment">Environment</label>
-          <select required {...fieldProps("environment")}>
+          {requiredLabel("environment", "Environment")}
+          <select required aria-required="true" {...fieldProps("environment")}>
             <option value="">Choose…</option>
             {ENVIRONMENTS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -172,16 +181,26 @@ function AssetForm({ asset, onSave, onCancel }) {
         </div>
       </div>
 
-      <div className="asset-form-row">
+      <div className="form-row">
         <div className="field">
-          <label htmlFor="asset-owner">Owner</label>
-          <input type="text" required {...fieldProps("owner")} />
+          {requiredLabel("owner", "Owner")}
+          <input
+            type="text"
+            required
+            aria-required="true"
+            {...fieldProps("owner")}
+          />
           {errorFor("owner")}
         </div>
 
         <div className="field">
-          <label htmlFor="asset-expiresAt">Expiry date</label>
-          <input type="date" required {...fieldProps("expiresAt")} />
+          {requiredLabel("expiresAt", "Expiry date")}
+          <input
+            type="date"
+            required
+            aria-required="true"
+            {...fieldProps("expiresAt")}
+          />
           {errorFor("expiresAt")}
         </div>
       </div>
@@ -192,13 +211,13 @@ function AssetForm({ asset, onSave, onCancel }) {
         {errorFor("notes")}
       </div>
 
-      <div className="asset-form-actions">
-        <button type="submit" disabled={submitting}>
+      <div className="form-actions">
+        <button type="submit" className="btn-approve" disabled={submitting}>
           {submitting ? "Saving…" : editing ? "Save changes" : "Add asset"}
         </button>
         <button
           type="button"
-          className="secondary"
+          className="btn-cancel"
           onClick={onCancel}
           disabled={submitting}
         >

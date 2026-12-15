@@ -1,0 +1,12 @@
+.renew-asset-form-summary {
+  margin-bottom: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.renew-asset-form-alert {
+  margin-bottom: var(--space-4);
+}
+
+.renew-asset-form-alert p + ul {
+  margin-top: var(--space-2);
+}

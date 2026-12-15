@@ -11,6 +11,9 @@ const browserGlobals = {
   URLSearchParams: "readonly",
   setTimeout: "readonly",
   clearTimeout: "readonly",
+  requestAnimationFrame: "readonly",
+  cancelAnimationFrame: "readonly",
+  localStorage: "readonly",
 };
 
 export default [

@@ -17,7 +17,7 @@ function RegisterPage() {
   return (
     <div className="register-page">
       <section className="panel register-page-card">
-        <h1>Create an account</h1>
+        <h1 tabIndex={-1}>Create an account</h1>
         <p className="muted register-page-intro">
           You will be logged in as soon as your account is created.
         </p>

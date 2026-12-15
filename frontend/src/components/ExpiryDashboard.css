@@ -13,42 +13,51 @@
   gap: var(--space-4);
 }
 
+/* The colored top border repeats the status; the badge carries the word and
+   symbol, so color is never the only signal. */
 .expiry-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-top-width: 5px;
+  border-top-width: var(--space-1);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-5);
 }
 
 .expiry-card-expired {
-  border-top-color: var(--color-danger);
+  border-top-color: var(--color-expired);
 }
 
 .expiry-card-expiring {
-  border-top-color: var(--color-warning);
+  border-top-color: var(--color-expiring);
 }
 
 .expiry-card-ok {
-  border-top-color: var(--color-success);
+  border-top-color: var(--color-ok);
 }
 
 .expiry-card-count {
-  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: var(--leading-tight);
   margin-top: var(--space-3);
 }
 
 .expiry-card-title {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-weight: 600;
   margin-bottom: var(--space-2);
 }
 
 .expiry-attention-intro {
   margin: var(--space-1) 0 var(--space-4);
+}
+
+.expiry-attention-table td,
+.expiry-attention-table th {
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
 }
 
 .expiry-asset-name {

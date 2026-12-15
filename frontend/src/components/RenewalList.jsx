@@ -51,12 +51,12 @@ function RenewalList({ renewals, editingId, busyId, onEdit, onDelete }) {
             <td data-label="Renewed by">{renewal.renewedBy}</td>
             <td data-label="Renewed on">{formatDate(renewal.renewedAt)}</td>
             <td data-label="New expiry">{formatDate(renewal.newExpiryDate)}</td>
-            <td data-label="Actions" className="renewal-list-actions">
-              <div className="renewal-list-buttons">
+            <td data-label="Actions">
+              <div className="renewal-list-actions">
                 <button
                   type="button"
-                  className="secondary"
-                  onClick={(event) => onEdit(renewal, event.currentTarget)}
+                  className="btn-cancel btn-small"
+                  onClick={() => onEdit(renewal)}
                   disabled={busyId === renewal.id}
                 >
                   Edit
@@ -67,7 +67,7 @@ function RenewalList({ renewals, editingId, busyId, onEdit, onDelete }) {
                 </button>
                 <button
                   type="button"
-                  className="danger"
+                  className="btn-danger btn-small"
                   onClick={() => handleDelete(renewal)}
                   disabled={busyId === renewal.id}
                 >

@@ -3,7 +3,11 @@
   flex-direction: column;
 }
 
-.login-submit {
+.login-form-alert {
+  margin-bottom: var(--space-4);
+}
+
+.login-form-submit {
   width: 100%;
   margin-top: var(--space-2);
 }

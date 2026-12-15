@@ -4,7 +4,7 @@ import { environmentLabel, typeLabel } from "../assetOptions.js";
 import { daysLeftLabel, formatDate } from "../dates.js";
 import StatusBadge from "./StatusBadge.jsx";
 
-function AssetList({ assets, editingId, busyId, onEdit, onDelete }) {
+function AssetList({ assets, editingId, busyId, onRenew, onEdit, onDelete }) {
   function handleDelete(asset) {
     if (window.confirm(`Delete “${asset.name}”? This cannot be undone.`)) {
       onDelete(asset);
@@ -59,24 +59,35 @@ function AssetList({ assets, editingId, busyId, onEdit, onDelete }) {
             <td data-label="Status">
               <StatusBadge status={asset.status} />
             </td>
-            <td data-label="Actions" className="asset-list-actions">
-              <button
-                type="button"
-                className="secondary"
-                onClick={(event) => onEdit(asset, event.currentTarget)}
-                disabled={busyId === asset.id}
-              >
-                Edit<span className="visually-hidden"> {asset.name}</span>
-              </button>
-              <button
-                type="button"
-                className="danger"
-                onClick={() => handleDelete(asset)}
-                disabled={busyId === asset.id}
-              >
-                {busyId === asset.id ? "Deleting…" : "Delete"}
-                <span className="visually-hidden"> {asset.name}</span>
-              </button>
+            <td data-label="Actions">
+              <div className="asset-list-actions">
+                <button
+                  type="button"
+                  className="btn-approve btn-small"
+                  onClick={() => onRenew(asset)}
+                  disabled={busyId === asset.id}
+                >
+                  Mark as renewed
+                  <span className="visually-hidden"> {asset.name}</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-cancel btn-small"
+                  onClick={() => onEdit(asset)}
+                  disabled={busyId === asset.id}
+                >
+                  Edit<span className="visually-hidden"> {asset.name}</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-danger btn-small"
+                  onClick={() => handleDelete(asset)}
+                  disabled={busyId === asset.id}
+                >
+                  {busyId === asset.id ? "Deleting…" : "Delete"}
+                  <span className="visually-hidden"> {asset.name}</span>
+                </button>
+              </div>
             </td>
           </tr>
         ))}
@@ -100,6 +111,7 @@ AssetList.propTypes = {
   ).isRequired,
   editingId: PropTypes.string,
   busyId: PropTypes.string,
+  onRenew: PropTypes.func.isRequired,
   onEdit: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
 };

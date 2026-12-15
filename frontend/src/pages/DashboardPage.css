@@ -4,9 +4,17 @@
   gap: var(--space-5);
 }
 
+.dashboard-help-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 .dashboard-help ol {
-  margin: var(--space-3) 0 0;
-  padding-left: 1.4rem;
+  margin: var(--space-4) 0 0;
+  padding-left: var(--space-5);
 }
 
 .dashboard-help li + li {

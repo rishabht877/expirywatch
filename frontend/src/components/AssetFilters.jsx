@@ -113,7 +113,7 @@ function AssetFilters({ filters, onChange, onReset }) {
       </div>
 
       <div className="asset-filters-reset">
-        <button type="button" className="secondary" onClick={onReset}>
+        <button type="button" className="btn-cancel" onClick={onReset}>
           Reset filters
         </button>
       </div>

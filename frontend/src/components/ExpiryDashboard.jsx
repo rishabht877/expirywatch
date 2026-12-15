@@ -45,8 +45,8 @@ function ExpiryDashboard({ summary, attention }) {
         <h2 id="attention-heading">Needs attention first</h2>
         {attention.length > 0 && (
           <p className="muted expiry-attention-intro">
-            The {attention.length} assets with the soonest expiry dates, overdue
-            ones first.
+            Assets expiring soonest come first, then the ones that expired most
+            recently.
           </p>
         )}
         {attention.length === 0 ? (
@@ -54,7 +54,10 @@ function ExpiryDashboard({ summary, attention }) {
             No assets yet. <Link to="/assets">Add your first asset</Link>.
           </p>
         ) : (
-          <table className="stack-table">
+          <table className="stack-table expiry-attention-table">
+            <caption className="visually-hidden">
+              Assets that need attention first
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Asset</th>

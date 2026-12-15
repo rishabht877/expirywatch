@@ -1,0 +1,23 @@
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.page-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.page-header-description {
+  color: var(--color-text-muted);
+  max-width: 48rem;
+}
+
+@media (max-width: 480px) {
+  .page-header-top > :not(h1) {
+    width: 100%;
+  }
+}

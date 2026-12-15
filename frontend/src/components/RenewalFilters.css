@@ -1,51 +1,32 @@
-/* Two rows on wide screens: search and type on top, the person, the date
-   range and reset below. Matches the Assets filter toolbar. */
+/* The controls wrap onto as many rows as the screen needs. Each one is at
+   least 12rem wide, so select options and placeholders show their full text,
+   and the visual order always matches the DOM order. */
 .renewal-filters {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-areas:
-    "search search search type"
-    "renewedBy from to reset";
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 0 var(--space-4);
-  align-items: end;
+}
+
+.renewal-filters > * {
+  flex: 1 1 12rem;
 }
 
 .renewal-filters-search {
-  grid-area: search;
-}
-
-.renewal-filters-type {
-  grid-area: type;
-}
-
-.renewal-filters-renewedBy {
-  grid-area: renewedBy;
-}
-
-.renewal-filters-from {
-  grid-area: from;
-}
-
-.renewal-filters-to {
-  grid-area: to;
+  flex: 2 1 20rem;
 }
 
 .renewal-filters-reset {
-  grid-area: reset;
+  flex: 0 0 auto;
   margin-bottom: var(--space-4);
 }
 
-.renewal-filters-reset button {
-  width: 100%;
-}
+@media (max-width: 480px) {
+  .renewal-filters-reset {
+    flex: 1 1 100%;
+  }
 
-@media (max-width: 720px) {
-  .renewal-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "search search"
-      "type renewedBy"
-      "from to"
-      "reset reset";
+  .renewal-filters-reset button {
+    width: 100%;
   }
 }

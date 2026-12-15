@@ -19,7 +19,7 @@ function LoginPage() {
   return (
     <div className="login-page">
       <section className="panel login-page-card">
-        <h1>Log in</h1>
+        <h1 tabIndex={-1}>Log in</h1>
         <p className="muted login-page-intro">
           Track certificates, domains, API keys and licenses before they expire.
         </p>

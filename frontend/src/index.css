@@ -1,45 +1,74 @@
-/* Design tokens */
+/* ===== Design tokens =====
+   Every component uses only these values for color, spacing and type. */
 :root {
-  --color-bg: #f5f6fa;
+  /* Neutrals */
+  --color-bg: #f3f5f8;
   --color-surface: #ffffff;
-  --color-text: #1b1f2a;
-  --color-muted: #4a5163;
-  --color-border: #d4d8e2;
-  --color-primary: #3949ab;
-  --color-primary-hover: #2c3a8f;
-  --color-primary-soft: #e8eaf6;
-  --color-danger: #b3261e;
-  --color-danger-soft: #fdecea;
-  --color-warning: #8a5300;
-  --color-warning-soft: #fff4de;
-  --color-success: #1e6b34;
-  --color-success-soft: #e6f4ea;
-  --color-focus: #b45309;
+  --color-surface-muted: #eaeef3;
+  --color-text: #152033;
+  --color-text-muted: #4a5568;
+  --color-border: #d3d9e2;
+  --color-border-strong: #6b7385;
 
-  --radius: 8px;
-  --shadow: 0 1px 3px rgb(27 31 42 / 0.08), 0 1px 2px rgb(27 31 42 / 0.06);
+  /* Action roles: one color each, used on every button in the app */
+  --color-approve: #1f4ea8;
+  --color-approve-hover: #173d85;
+  --color-approve-soft: #e6edf9;
+  --color-danger: #9b1c48;
+  --color-danger-soft: #fbe8ef;
+
+  /* Status colors are reserved for asset status, always with a word and a symbol */
+  --color-expired: #b42318;
+  --color-expired-soft: #fdeceb;
+  --color-expiring: #8a4a00;
+  --color-expiring-soft: #fff2dc;
+  --color-ok: #1b6b36;
+  --color-ok-soft: #e4f3e9;
+
+  --color-focus: #6b21a8;
+  --color-backdrop: rgb(21 32 51 / 0.5);
+
+  /* Spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
+  --space-7: 3rem;
 
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
+  /* Type */
+  --font-heading:
+    "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  --font-body:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
     sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgb(21 32 51 / 0.06), 0 1px 3px rgb(21 32 51 / 0.08);
+  --page-width: 1200px;
+
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
   color: var(--color-text);
   background: var(--color-bg);
 }
 
-/* Reset */
+/* ===== Reset ===== */
 *,
 *::before,
 *::after {
@@ -77,29 +106,42 @@ button {
   color: inherit;
 }
 
-/* Base elements shared by every component */
+/* ===== Base elements ===== */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: var(--leading-tight);
+  font-weight: 600;
+}
+
 h1 {
-  font-size: 1.75rem;
-  line-height: 1.25;
+  font-size: var(--text-3xl);
+  font-weight: 700;
 }
 
 h2 {
-  font-size: 1.25rem;
-  line-height: 1.3;
+  font-size: var(--text-xl);
+}
+
+/* Headings receive focus after navigation; they are not controls. */
+h1[tabindex="-1"]:focus {
+  outline: none;
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-approve);
+  text-underline-offset: 2px;
 }
 
 a:hover {
-  color: var(--color-primary-hover);
+  color: var(--color-approve-hover);
 }
 
 label {
   display: block;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   margin-bottom: var(--space-1);
 }
 
@@ -107,10 +149,15 @@ input,
 select,
 textarea {
   width: 100%;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid #8a91a3;
-  border-radius: 6px;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
+}
+
+input::placeholder {
+  color: var(--color-text-muted);
 }
 
 textarea {
@@ -121,48 +168,8 @@ textarea {
 input[aria-invalid="true"],
 select[aria-invalid="true"],
 textarea[aria-invalid="true"] {
-  border-color: var(--color-danger);
-}
-
-button {
-  cursor: pointer;
-  padding: 0.55rem 1rem;
-  border-radius: 6px;
-  border: 1px solid var(--color-primary);
-  background: var(--color-primary);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-button:hover:not(:disabled) {
-  background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-button.secondary {
-  background: var(--color-surface);
-  color: var(--color-primary);
-}
-
-button.secondary:hover:not(:disabled) {
-  background: var(--color-primary-soft);
-  color: var(--color-primary-hover);
-}
-
-button.danger {
-  background: var(--color-surface);
-  color: var(--color-danger);
-  border-color: var(--color-danger);
-}
-
-button.danger:hover:not(:disabled) {
-  background: var(--color-danger-soft);
-  border-color: var(--color-danger);
+  border-color: var(--color-expired);
+  border-width: 2px;
 }
 
 :focus-visible {
@@ -178,19 +185,90 @@ table {
 th,
 td {
   text-align: left;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3);
   border-bottom: 1px solid var(--color-border);
   vertical-align: middle;
 }
 
 th {
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
-/* Utility classes used across components */
+/* ===== Buttons: three roles, no exceptions =====
+   approve: the main action (Save, Add asset, Log renewal, Log in)
+   cancel:  secondary actions (Cancel, Close, Reset filters, Edit, Log out)
+   danger:  destructive actions (Delete) */
+.btn-approve,
+.btn-cancel,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-approve {
+  background: var(--color-approve);
+  border-color: var(--color-approve);
+  color: var(--color-surface);
+}
+
+.btn-approve:hover:not(:disabled) {
+  background: var(--color-approve-hover);
+  border-color: var(--color-approve-hover);
+  color: var(--color-surface);
+}
+
+.btn-cancel {
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.btn-danger {
+  background: var(--color-surface);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+}
+
+.btn-small {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.btn-approve:disabled,
+.btn-cancel:disabled,
+.btn-danger:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ===== Shared layout pieces ===== */
 .panel {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -203,42 +281,66 @@ th {
   margin-bottom: var(--space-4);
 }
 
+.field-required {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
 .field-error {
-  color: var(--color-danger);
-  font-size: 0.85rem;
+  color: var(--color-expired);
+  font-size: var(--text-sm);
   margin-top: var(--space-1);
 }
 
 .field-hint {
-  color: var(--color-muted);
-  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
   margin-top: var(--space-1);
 }
 
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--space-4);
+}
+
 .alert {
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: var(--space-3) var(--space-4);
-  margin-bottom: var(--space-4);
 }
 
 .alert ul {
-  padding-left: 1.2rem;
+  margin-top: var(--space-1);
+  padding-left: var(--space-5);
 }
 
 .alert-error {
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
-  border: 1px solid var(--color-danger);
+  background: var(--color-expired-soft);
+  color: var(--color-expired);
+  border: 1px solid var(--color-expired);
 }
 
 .alert-success {
-  background: var(--color-success-soft);
-  color: var(--color-success);
-  border: 1px solid var(--color-success);
+  background: var(--color-ok-soft);
+  color: var(--color-ok);
+  border: 1px solid var(--color-ok);
 }
 
 .muted {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
+}
+
+.page-message {
+  padding: var(--space-6) 0;
+  text-align: center;
+  color: var(--color-text-muted);
 }
 
 .visually-hidden {
@@ -253,9 +355,15 @@ th {
   border: 0;
 }
 
-/* On narrow screens, tables with the .stack-table class become stacked cards
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* On screens up to 1000px wide, tables with the .stack-table class become stacked cards
    and each cell shows its column name from data-label. */
-@media (max-width: 720px) {
+@media (max-width: 1000px) {
   .stack-table thead {
     position: absolute;
     width: 1px;
@@ -275,7 +383,7 @@ th {
 
   .stack-table td {
     display: grid;
-    grid-template-columns: 7.5rem 1fr;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
     gap: var(--space-2);
     border-bottom: none;
     padding: var(--space-1) var(--space-3);
@@ -291,7 +399,13 @@ th {
   .stack-table td::before {
     content: attr(data-label);
     font-weight: 600;
-    color: var(--color-muted);
-    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .stack-table td {
+    grid-template-columns: 6rem minmax(0, 1fr);
   }
 }

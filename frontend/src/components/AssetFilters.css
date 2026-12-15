@@ -1,55 +1,32 @@
-/* Two rows on wide screens: search, sort and reset on top, the four filters
-   below. Every control gets enough width to show its full label. */
+/* The controls wrap onto as many rows as the screen needs. Each one is at
+   least 12rem wide, so select options and placeholders show their full text,
+   and the visual order always matches the DOM order. */
 .asset-filters {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-areas:
-    "search search sort reset"
-    "type environment owner status";
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 0 var(--space-4);
-  align-items: end;
+}
+
+.asset-filters > * {
+  flex: 1 1 12rem;
 }
 
 .asset-filters-search {
-  grid-area: search;
-}
-
-.asset-filters-type {
-  grid-area: type;
-}
-
-.asset-filters-environment {
-  grid-area: environment;
-}
-
-.asset-filters-owner {
-  grid-area: owner;
-}
-
-.asset-filters-status {
-  grid-area: status;
-}
-
-.asset-filters-sort {
-  grid-area: sort;
+  flex: 2 1 20rem;
 }
 
 .asset-filters-reset {
-  grid-area: reset;
+  flex: 0 0 auto;
   margin-bottom: var(--space-4);
 }
 
-.asset-filters-reset button {
-  width: 100%;
-}
+@media (max-width: 480px) {
+  .asset-filters-reset {
+    flex: 1 1 100%;
+  }
 
-@media (max-width: 720px) {
-  .asset-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "search search"
-      "type environment"
-      "owner status"
-      "sort reset";
+  .asset-filters-reset button {
+    width: 100%;
   }
 }

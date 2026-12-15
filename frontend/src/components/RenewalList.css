@@ -1,16 +1,15 @@
 .renewal-list {
-  font-size: 0.925rem;
+  font-size: var(--text-sm);
 }
 
-.renewal-list th {
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-3);
-  white-space: nowrap;
-}
-
+.renewal-list th,
 .renewal-list td {
   padding-top: var(--space-3);
   padding-bottom: var(--space-3);
+}
+
+.renewal-list th {
+  white-space: nowrap;
 }
 
 .renewal-list tbody tr:last-child td {
@@ -23,16 +22,18 @@
 
 .renewal-list .renewal-list-editing,
 .renewal-list .renewal-list-editing:hover {
-  background: var(--color-primary-soft);
+  background: var(--color-approve-soft);
 }
 
-/* The asset column gets the room; the rest stay on one line. */
+/* The asset column gets the room. Short text columns may wrap so the
+   whole row, buttons included, fits a laptop screen. */
 .renewal-list td:first-child {
-  min-width: 15rem;
+  min-width: 11rem;
   width: 100%;
 }
 
-.renewal-list td:not(:first-child) {
+.renewal-list td[data-label="Renewed on"],
+.renewal-list td[data-label="New expiry"] {
   white-space: nowrap;
 }
 
@@ -48,31 +49,24 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   max-width: 28rem;
-  color: var(--color-muted);
-  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
 }
 
 .renewal-list-actions {
-  text-align: right;
-}
-
-.renewal-list-actions button {
-  padding: 0.3rem 0.7rem;
-  font-size: 0.85rem;
-}
-
-.renewal-list-buttons {
-  display: inline-flex;
+  display: flex;
+  justify-content: flex-end;
   gap: var(--space-2);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1000px) {
   .renewal-list td:first-child {
     min-width: 0;
     width: auto;
   }
 
-  .renewal-list td:not(:first-child) {
+  .renewal-list td[data-label="Renewed on"],
+  .renewal-list td[data-label="New expiry"] {
     white-space: normal;
   }
 
@@ -81,6 +75,7 @@
   }
 
   .renewal-list-actions {
-    text-align: left;
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
 }

@@ -46,7 +46,7 @@ function NavBar() {
               <span className="navbar-name">Signed in as {user.name}</span>
               <button
                 type="button"
-                className="secondary"
+                className="btn-cancel btn-small"
                 onClick={handleLogout}
                 disabled={busy}
               >

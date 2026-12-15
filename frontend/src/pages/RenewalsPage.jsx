@@ -1,15 +1,17 @@
 import "./RenewalsPage.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   createRenewal,
   deleteRenewal,
   listRenewals,
   updateRenewal,
 } from "../api.js";
+import PageHeader from "../components/PageHeader.jsx";
 import Pagination from "../components/Pagination.jsx";
 import RenewalFilters from "../components/RenewalFilters.jsx";
 import RenewalForm from "../components/RenewalForm.jsx";
 import RenewalList from "../components/RenewalList.jsx";
+import SidePanel from "../components/SidePanel.jsx";
 
 const PAGE_SIZE = 10;
 const FILTER_DELAY_MS = 300;
@@ -33,8 +35,6 @@ function RenewalsPage() {
   const [panel, setPanel] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [notice, setNotice] = useState(null);
-  const dialogRef = useRef(null);
-  const openerRef = useRef(null);
   const editing = panel?.renewal ?? null;
 
   // Wait until typing pauses before querying the server.
@@ -68,24 +68,8 @@ function RenewalsPage() {
     };
   }, [appliedFilters, page, reloadKey]);
 
-  // The side panel is a native modal <dialog>: it traps focus and closes on Esc.
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (panel && !dialog.open) {
-      dialog.showModal();
-      dialog.querySelector("#renewal-assetName")?.focus();
-    } else if (!panel && dialog.open) {
-      dialog.close();
-    }
-    // Once closed, return focus to the button that opened the panel.
-    if (!panel && openerRef.current?.isConnected) {
-      openerRef.current.focus();
-      openerRef.current = null;
-    }
-  }, [panel]);
-
-  function openPanel(renewal, opener) {
-    openerRef.current = opener;
+  // SidePanel returns focus to the button that opened it.
+  function openPanel(renewal) {
     setNotice(null);
     setPanel({ renewal });
   }
@@ -133,24 +117,21 @@ function RenewalsPage() {
 
   return (
     <div className="renewals-page">
-      <header className="renewals-page-header">
-        <div>
-          <h1>Renewals</h1>
-          <p className="muted">
-            A log of every renewal, newest first, with who renewed it and the
-            new expiry date.
-          </p>
-        </div>
-        <button
-          type="button"
-          className="renewals-page-add"
-          onClick={(event) => openPanel(null, event.currentTarget)}
-        >
-          <span aria-hidden="true">+</span> Log renewal
-        </button>
-      </header>
+      <PageHeader
+        title="Renewals"
+        description="A log of every renewal, newest first, with who renewed it and the new expiry date."
+        action={
+          <button
+            type="button"
+            className="btn-approve"
+            onClick={() => openPanel(null)}
+          >
+            <span aria-hidden="true">+</span> Log renewal
+          </button>
+        }
+      />
 
-      <section className="panel renewals-page-filters" aria-label="Filters">
+      <section className="panel" aria-label="Filters">
         <RenewalFilters
           filters={filters}
           onChange={handleFiltersChange}
@@ -172,14 +153,14 @@ function RenewalsPage() {
         </div>
       )}
 
-      <section className="panel renewals-page-list" aria-label="Renewal list">
+      <section className="panel" aria-label="Renewal list">
         {loading && !result && (
-          <p className="renewals-page-message" role="status">
+          <p className="page-message" role="status">
             Loading renewals…
           </p>
         )}
         {result && result.items.length === 0 && !loading && (
-          <p className="renewals-page-message">
+          <p className="page-message" role="status">
             No renewals match these filters. Change the filters or log a
             renewal.
           </p>
@@ -195,7 +176,7 @@ function RenewalsPage() {
               renewals={result.items}
               editingId={editing?.id ?? null}
               busyId={busyId}
-              onEdit={(renewal, opener) => openPanel(renewal, opener)}
+              onEdit={openPanel}
               onDelete={handleDelete}
             />
           </div>
@@ -211,35 +192,21 @@ function RenewalsPage() {
         )}
       </section>
 
-      <dialog
-        ref={dialogRef}
-        className="renewals-page-drawer"
-        aria-labelledby="renewal-form-title"
-        onClose={() => panel && closePanel()}
-        onClick={(event) => {
-          // A click on the dimmed backdrop lands on the dialog itself.
-          if (event.target === event.currentTarget) closePanel();
-        }}
+      <SidePanel
+        open={panel !== null}
+        title={
+          editing ? `Edit renewal of “${editing.assetName}”` : "Log a renewal"
+        }
+        initialFocusId="renewal-assetName"
+        onClose={closePanel}
       >
-        <div className="renewals-page-drawer-body">
-          <button
-            type="button"
-            className="renewals-page-drawer-close secondary"
-            onClick={closePanel}
-          >
-            <span aria-hidden="true">✕</span>
-            <span className="visually-hidden">Close panel</span>
-          </button>
-          {panel && (
-            <RenewalForm
-              key={editing?.id ?? "new"}
-              renewal={editing}
-              onSave={handleSave}
-              onCancel={closePanel}
-            />
-          )}
-        </div>
-      </dialog>
+        <RenewalForm
+          key={editing?.id ?? "new"}
+          renewal={editing}
+          onSave={handleSave}
+          onCancel={closePanel}
+        />
+      </SidePanel>
     </div>
   );
 }

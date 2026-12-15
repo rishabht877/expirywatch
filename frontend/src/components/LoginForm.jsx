@@ -2,6 +2,7 @@ import "./LoginForm.css";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
+import PasswordField from "./PasswordField.jsx";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -49,7 +50,7 @@ function LoginForm({ onSuccess }) {
   return (
     <form className="login-form" onSubmit={handleSubmit} noValidate>
       {serverErrors.length > 0 && (
-        <div className="alert alert-error" role="alert">
+        <div className="alert alert-error login-form-alert" role="alert">
           <ul>
             {serverErrors.map((message) => (
               <li key={message}>{message}</li>
@@ -58,7 +59,9 @@ function LoginForm({ onSuccess }) {
         </div>
       )}
       <div className="field">
-        <label htmlFor="login-email">Email</label>
+        <label htmlFor="login-email">
+          Email <span className="field-required">(required)</span>
+        </label>
         <input
           id="login-email"
           name="email"
@@ -66,9 +69,10 @@ function LoginForm({ onSuccess }) {
           autoComplete="email"
           value={values.email}
           onChange={handleChange}
+          required
+          aria-required="true"
           aria-invalid={Boolean(fieldErrors.email)}
           aria-describedby={fieldErrors.email ? "login-email-error" : undefined}
-          required
         />
         {fieldErrors.email && (
           <p id="login-email-error" className="field-error">
@@ -76,28 +80,20 @@ function LoginForm({ onSuccess }) {
           </p>
         )}
       </div>
-      <div className="field">
-        <label htmlFor="login-password">Password</label>
-        <input
-          id="login-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          value={values.password}
-          onChange={handleChange}
-          aria-invalid={Boolean(fieldErrors.password)}
-          aria-describedby={
-            fieldErrors.password ? "login-password-error" : undefined
-          }
-          required
-        />
-        {fieldErrors.password && (
-          <p id="login-password-error" className="field-error">
-            {fieldErrors.password}
-          </p>
-        )}
-      </div>
-      <button type="submit" className="login-submit" disabled={submitting}>
+      <PasswordField
+        id="login-password"
+        name="password"
+        label="Password"
+        autoComplete="current-password"
+        value={values.password}
+        onChange={handleChange}
+        error={fieldErrors.password}
+      />
+      <button
+        type="submit"
+        className="btn-approve login-form-submit"
+        disabled={submitting}
+      >
         {submitting ? "Logging in…" : "Log in"}
       </button>
     </form>

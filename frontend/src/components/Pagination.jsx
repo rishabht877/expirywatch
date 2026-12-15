@@ -17,7 +17,7 @@ function Pagination({
     <nav className="pagination" aria-label={`${label} pages`}>
       <button
         type="button"
-        className="secondary"
+        className="btn-cancel"
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
       >
@@ -29,7 +29,7 @@ function Pagination({
       </p>
       <button
         type="button"
-        className="secondary"
+        className="btn-cancel"
         onClick={() => onPageChange(page + 1)}
         disabled={page >= lastPage}
       >

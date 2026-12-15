@@ -1,12 +1,23 @@
 import "./AssetsPage.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { createAsset, deleteAsset, listAssets, updateAsset } from "../api.js";
+import {
+  createAsset,
+  createRenewal,
+  deleteAsset,
+  listAssets,
+  updateAsset,
+} from "../api.js";
 import { STATUSES } from "../assetOptions.js";
 import AssetFilters from "../components/AssetFilters.jsx";
 import AssetForm from "../components/AssetForm.jsx";
 import AssetList from "../components/AssetList.jsx";
+import PageHeader from "../components/PageHeader.jsx";
 import Pagination from "../components/Pagination.jsx";
+import RenewAssetForm from "../components/RenewAssetForm.jsx";
+import SidePanel from "../components/SidePanel.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
+import { formatDate } from "../dates.js";
 
 const PAGE_SIZE = 10;
 const FILTER_DELAY_MS = 300;
@@ -28,6 +39,7 @@ function filtersFromUrl(searchParams) {
 }
 
 function AssetsPage() {
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const [filters, setFilters] = useState(() => filtersFromUrl(searchParams));
   const [appliedFilters, setAppliedFilters] = useState(filters);
@@ -36,13 +48,12 @@ function AssetsPage() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // null when the side panel is closed, otherwise { asset } (asset null = add).
+  // null when the side panel is closed, otherwise { mode, asset } where mode
+  // is "add", "edit" or "renew".
   const [panel, setPanel] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [notice, setNotice] = useState(null);
-  const dialogRef = useRef(null);
-  const openerRef = useRef(null);
-  const editing = panel?.asset ?? null;
+  const editing = panel?.mode === "edit" ? panel.asset : null;
 
   // Wait until typing pauses before querying the server.
   useEffect(() => {
@@ -75,26 +86,10 @@ function AssetsPage() {
     };
   }, [appliedFilters, page, reloadKey]);
 
-  // The side panel is a native modal <dialog>: it traps focus and closes on Esc.
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (panel && !dialog.open) {
-      dialog.showModal();
-      dialog.querySelector("#asset-name")?.focus();
-    } else if (!panel && dialog.open) {
-      dialog.close();
-    }
-    // Once closed, return focus to the button that opened the panel.
-    if (!panel && openerRef.current?.isConnected) {
-      openerRef.current.focus();
-      openerRef.current = null;
-    }
-  }, [panel]);
-
-  function openPanel(asset, opener) {
-    openerRef.current = opener;
+  // SidePanel returns focus to the button that opened it.
+  function openPanel(mode, asset = null) {
     setNotice(null);
-    setPanel({ asset });
+    setPanel({ mode, asset });
   }
 
   function closePanel() {
@@ -123,6 +118,15 @@ function AssetsPage() {
     setReloadKey((key) => key + 1);
   }
 
+  async function handleUpdateExpiry(values) {
+    const saved = await updateAsset(panel.asset.id, values);
+    setNotice(
+      `Marked “${saved.name}” as renewed. It now expires on ${formatDate(saved.expiresAt)}.`,
+    );
+    closePanel();
+    setReloadKey((key) => key + 1);
+  }
+
   async function handleDelete(asset) {
     setBusyId(asset.id);
     setNotice(null);
@@ -138,25 +142,31 @@ function AssetsPage() {
     }
   }
 
+  const panelTitle = !panel
+    ? ""
+    : panel.mode === "add"
+      ? "Add an asset"
+      : panel.mode === "edit"
+        ? `Edit “${panel.asset.name}”`
+        : `Mark “${panel.asset.name}” as renewed`;
+
   return (
     <div className="assets-page">
-      <header className="assets-page-header">
-        <div>
-          <h1>Assets</h1>
-          <p className="muted">
-            Every certificate, domain, API key and license you track.
-          </p>
-        </div>
-        <button
-          type="button"
-          className="assets-page-add"
-          onClick={(event) => openPanel(null, event.currentTarget)}
-        >
-          <span aria-hidden="true">+</span> Add asset
-        </button>
-      </header>
+      <PageHeader
+        title="Assets"
+        description="Every certificate, domain, API key and license you track."
+        action={
+          <button
+            type="button"
+            className="btn-approve"
+            onClick={() => openPanel("add")}
+          >
+            <span aria-hidden="true">+</span> Add asset
+          </button>
+        }
+      />
 
-      <section className="panel assets-page-filters" aria-label="Filters">
+      <section className="panel" aria-label="Filters">
         <AssetFilters
           filters={filters}
           onChange={handleFiltersChange}
@@ -178,14 +188,14 @@ function AssetsPage() {
         </div>
       )}
 
-      <section className="panel assets-page-list" aria-label="Asset list">
+      <section className="panel" aria-label="Asset list">
         {loading && !result && (
-          <p className="assets-page-message" role="status">
+          <p className="page-message" role="status">
             Loading assets…
           </p>
         )}
         {result && result.items.length === 0 && !loading && (
-          <p className="assets-page-message">
+          <p className="page-message" role="status">
             No assets match these filters. Change the filters or add an asset.
           </p>
         )}
@@ -198,9 +208,10 @@ function AssetsPage() {
             )}
             <AssetList
               assets={result.items}
-              editingId={editing?.id ?? null}
+              editingId={panel?.asset?.id ?? null}
               busyId={busyId}
-              onEdit={(asset, opener) => openPanel(asset, opener)}
+              onRenew={(asset) => openPanel("renew", asset)}
+              onEdit={(asset) => openPanel("edit", asset)}
               onDelete={handleDelete}
             />
           </div>
@@ -215,35 +226,32 @@ function AssetsPage() {
         )}
       </section>
 
-      <dialog
-        ref={dialogRef}
-        className="assets-page-drawer"
-        aria-labelledby="asset-form-title"
-        onClose={() => panel && closePanel()}
-        onClick={(event) => {
-          // A click on the dimmed backdrop lands on the dialog itself.
-          if (event.target === event.currentTarget) closePanel();
-        }}
+      <SidePanel
+        open={panel !== null}
+        title={panelTitle}
+        initialFocusId={
+          panel?.mode === "renew" ? "renew-renewedAt" : "asset-name"
+        }
+        onClose={closePanel}
       >
-        <div className="assets-page-drawer-body">
-          <button
-            type="button"
-            className="assets-page-drawer-close secondary"
-            onClick={closePanel}
-          >
-            <span aria-hidden="true">✕</span>
-            <span className="visually-hidden">Close panel</span>
-          </button>
-          {panel && (
-            <AssetForm
-              key={editing?.id ?? "new"}
-              asset={editing}
-              onSave={handleSave}
-              onCancel={closePanel}
-            />
-          )}
-        </div>
-      </dialog>
+        {panel?.mode === "renew" ? (
+          <RenewAssetForm
+            key={panel.asset.id}
+            asset={panel.asset}
+            defaultRenewedBy={user.name}
+            onLogRenewal={createRenewal}
+            onUpdateExpiry={handleUpdateExpiry}
+            onCancel={closePanel}
+          />
+        ) : (
+          <AssetForm
+            key={editing?.id ?? "new"}
+            asset={editing}
+            onSave={handleSave}
+            onCancel={closePanel}
+          />
+        )}
+      </SidePanel>
     </div>
   );
 }

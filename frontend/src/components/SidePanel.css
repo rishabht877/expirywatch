@@ -1,0 +1,55 @@
+/* A modal dialog pinned to the right edge of the screen. */
+.side-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(30rem, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: none;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: -8px 0 24px rgb(21 32 51 / 0.15);
+}
+
+.side-panel::backdrop {
+  background: var(--color-backdrop);
+}
+
+.side-panel[open] {
+  animation: side-panel-slide-in 0.2s ease-out;
+}
+
+@keyframes side-panel-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-panel[open] {
+    animation: none;
+  }
+}
+
+.side-panel-body {
+  padding: var(--space-5);
+}
+
+.side-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.side-panel-header h2 {
+  overflow-wrap: anywhere;
+}
