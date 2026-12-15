@@ -26,7 +26,7 @@ Teams lose track of when their certificates, domains and API keys expire, and th
 
 ## Screenshots
 
-![ExpiryWatch dashboard](docs/dashboard.png)
+![ExpiryWatch dashboard](docs/screenshot.png)
 
 The Assets page, with filters on top and a Mark as renewed button on every row:
 
