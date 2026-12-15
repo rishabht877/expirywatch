@@ -18,11 +18,19 @@ Teams lose track of when their certificates, domains and API keys expire, and th
 
 ## Short public and narrated video
 
-[https://youtu.be/v6fk5osfmoQ?is=vj3yKn38GIyAixwu](https://youtu.be/v6fk5osfmoQ?is=vj3yKn38GIyAixwu)
+[https://youtu.be/FMg15wDsADo](https://youtu.be/FMg15wDsADo)
+
+## Project Presentation
+
+[View Presentation Slides](https://docs.google.com/presentation/d/1Fd6Gk6SGbWwk8s5MBJfHhTsGxqV6o0OL4/edit?usp=sharing)
 
 ## Live site
 
 [https://expirywatch-zzyy.onrender.com/](https://expirywatch-zzyy.onrender.com/)
+
+## Project Thumbnail
+
+[View Project Thumbnail](https://raw.githubusercontent.com/rishabht877/expirywatch/main/docs/thumb.png)
 
 ## Screenshots
 
@@ -77,6 +85,16 @@ Details for each of these are in [Design and accessibility](#design-and-accessib
 - **Seeded data.** Seed scripts create a demo account with 1,200 realistic sample assets, spread across expired, expiring soon and later dates, and 1,100 renewals of those assets over the last year by ten different people.
 
 Status is always shown with a word and a symbol, not by color alone.
+
+### Managing renewal history
+
+- Navigate to the Renewals page to view previous renewal records.
+- Search by asset name or filter by type, renewed by, and date range.
+- Click "Log renewal" to record a new renewal.
+- Enter the renewal details, new expiry date, and optional notes.
+- Use Edit to update an existing renewal record.
+- Use Delete to remove an incorrect renewal record.
+- Reset filters to view all renewal records again.
 
 ## Design and accessibility
 
